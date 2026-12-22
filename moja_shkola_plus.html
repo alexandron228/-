@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114"><title>Моя школа+</title>
+<style>
+:root{color-scheme:dark;--bg:#101114;--card:#1c1d20;--line:#34363b;--muted:#a3a6af;--white:#f5f5f7;--green:#a9e99b;--green2:#1d6b38;--yellow:#ffd33d;--red:#ee514b;--blue:#8ebde8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:680px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:12px;margin:6px 0 22px}h1{font-size:25px;margin:0;font-weight:750;flex:1}.logo{width:42px;height:42px;border-radius:14px;background:#1f432b;display:grid;place-items:center;font-size:23px}
+.pill{border:1px solid #285d38;color:var(--green);background:#14291c;border-radius:25px;padding:9px 13px;font-weight:700}
+.card{background:var(--card);border-radius:23px;padding:18px;margin:14px 0;border:1px solid #25272b}
+.label{font-size:14px;color:var(--muted)}.avgline{display:flex;align-items:center;gap:14px}.big{font-size:43px;font-weight:800;letter-spacing:-1px}
+h2{font-size:19px;margin:0 0 13px}.muted{color:var(--muted)}.small{font-size:13px;color:var(--muted);line-height:1.45}
+button,input,select{font:inherit;color:var(--white);border-radius:13px;border:1px solid var(--line);background:#141519;padding:12px;min-width:0}
+button{cursor:pointer;background:#245b35;border-color:#347a49;font-weight:700}button.secondary{background:#282a30;border-color:#3a3c43}button.delete{background:#492526;border-color:#6b3435;padding:8px 10px;font-size:13px}
+input:focus,select:focus{outline:2px solid var(--green)}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.addgrid{display:grid;grid-template-columns:1fr 76px auto;gap:8px}
+.subject{padding:14px 0;border-top:1px solid var(--line)}.subject:first-child{border-top:0}.subjecttitle{font-weight:700}.subjectavg{font-weight:800;font-size:19px}
+.marks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.mark{width:43px;height:43px;padding:0;border-radius:13px;display:grid;place-items:center;font-size:19px;font-weight:800}
+.g5{background:#176b35;color:#e2ffe8;border:1px solid #2eae58}.g4{background:#c9f2d5;color:#245b38;border:1px solid #a9e5bc}.g3{background:#f4c928;color:#473800;border:1px solid #ffdf57}.g2{background:#b93232;color:white;border:1px solid #ef5555}
+.forecast{background:#171a20;border:1px solid #343943;border-radius:17px;padding:14px;margin-top:12px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:10px}.target{background:#20232a;border-radius:14px;padding:12px}.target strong{display:block;font-size:23px;color:var(--green);margin:5px 0}
+input,select{width:100%}label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
+.empty{text-align:center;color:var(--muted);padding:16px 4px}.line{height:1px;background:var(--line);margin:14px 0}
+.notice{background:#22251f;border:1px solid #49513c;border-radius:15px;padding:12px;font-size:13px;color:#d9e8d0;line-height:1.45}
+@media(max-width:430px){.addgrid{grid-template-columns:1fr 70px}.addgrid button{grid-column:1/-1}.big{font-size:39px}}
+</style></head>
+<body><main>
+<header><div class="logo">📚</div><h1>Моя школа+</h1><span class="pill">4/5</span></header>
+<div class="card">
+ <div class="toprow"><div><div class="label">Общий средний балл</div><div class="big" id="overall">—</div></div><div style="font-size:32px">🎓</div></div>
+ <div class="small" id="total">Пока нет оценок</div>
+</div>
+<div class="card">
+ <h2>Добавить оценку</h2>
+ <div class="addgrid"><input id="subject" placeholder="Предмет, например Английский"><select id="grade"><option>5</option><option>4</option><option>3</option><option>2</option></select><button id="add">Добавить</button></div>
+ <div class="small" style="margin-top:9px">Введи предмет и оценку. Если предмет уже есть, оценка добавится к нему.</div>
+</div>
+<div class="card">
+ <div class="toprow"><h2 style="margin:0">Предметы и оценки</h2><span class="label">Цветные баллы</span></div>
+ <div id="subjects" style="margin-top:10px"><div class="empty">Добавь первую оценку ☝️</div></div>
+</div>
+<div class="card">
+ <h2>✨ Что нужно получить?</h2>
+ <label for="pick">Выбери предмет</label><select id="pick"><option value="">Нет предметов</option></select>
+ <div class="twocol" style="margin-top:12px">
+  <div class="target"><div class="small">Цель — 4</div><strong id="need4">—</strong><div class="small" id="desc4">Сколько четвёрок нужно</div></div>
+  <div class="target"><div class="small">Цель — 5</div><strong id="need5">—</strong><div class="small" id="desc5">Сколько пятёрок нужно</div></div>
+ </div>
+ <div class="forecast" id="summary">Добавь оценки и выбери предмет — покажу прогноз.</div>
+ <div class="small" style="margin-top:10px">По умолчанию порог для 4 — 3,5, для 5 — 4,5. Это ориентир по среднему арифметическому; итоговую оценку учитель может выставлять по другим правилам.</div>
+ <div class="line"></div>
+ <div class="twocol"><div><label for="t4">Порог для 4</label><input id="t4" type="number" value="3.5" min="2" max="5" step=".1"></div><div><label for="t5">Порог для 5</label><input id="t5" type="number" value="4.5" min="2" max="5" step=".1"></div></div>
+</div>
+<div class="notice">🔐 Это отдельное приложение-компаньон. Оно не запрашивает логин или пароль Госуслуг и пока не подключено к официальной «Моей школе». Добавляй оценки вручную. Официальный вход можно добавить только через разрешённую интеграцию.</div>
+<p class="small" style="text-align:center;margin-top:18px">Оценки сохраняются в браузере на этом устройстве.</p>
+</main>
+<script>
+const KEY='my-school-plus-v1';let db={};try{db=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+const el=id=>document.getElementById(id), names=()=>Object.keys(db).sort((a,b)=>a.localeCompare(b,'ru'));
+const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0, fmt=x=>x.toFixed(2).replace('.',',');
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function countNeeded(a,grade,threshold){if(mean(a)>=threshold)return 0;for(let n=1;n<=1000;n++)if((a.reduce((s,x)=>s+x,0)+n*grade)/(a.length+n)>=threshold-1e-9)return n;return null}
+function calc(){
+ const name=el('pick').value,a=db[name]||[],t4=Number(el('t4').value),t5=Number(el('t5').value);
+ if(!name||!a.length){el('need4').textContent=el('need5').textContent='—';el('desc4').textContent='Сколько четвёрок нужно';el('desc5').textContent='Сколько пятёрок нужно';el('summary').textContent='Добавь оценки и выбери предмет — покажу прогноз.';return}
+ if(!(t4>=2&&t4<=5&&t5>=2&&t5<=5&&t5>=t4)){el('summary').textContent='Проверь пороги: от 2 до 5, порог для 5 не ниже порога для 4.';return}
+ let n4=countNeeded(a,4,t4),n5=countNeeded(a,5,t5);
+ el('need4').textContent=n4===0?'Уже есть':n4===null?'Недостижимо':`+${n4}`;
+ el('desc4').textContent=n4===0?'Порог уже достигнут':`четвёрок подряд (или меньше пятёрок)`;
+ el('need5').textContent=n5===0?'Уже есть':n5===null?'Недостижимо':`+${n5}`;
+ el('desc5').textContent=n5===0?'Порог уже достигнут':`пятёрок подряд`;
+ el('summary').innerHTML=`Сейчас средний балл: <b>${fmt(mean(a))}</b> по ${a.length} оценкам.<br><br>Расчёт предполагает, что следующие оценки будут одинаковыми.`;
+}
+function render(){
+ let ns=names(),all=ns.flatMap(n=>db[n]),cnt=all.length;
+ el('overall').textContent=cnt?fmt(mean(all)):'—';el('total').textContent=cnt?`${cnt} оценок по ${ns.length} предметам`:'Пока нет оценок';
+ el('subjects').innerHTML=ns.length?ns.map(n=>`<div class="subject"><div class="toprow"><div><div class="subjecttitle">${esc(n)}</div><div class="small">${db[n].length} оценок</div></div><div class="subjectavg">${fmt(mean(db[n]))}</div></div><div class="marks">${db[n].map((g,i)=>`<button class="mark g${g}" data-n="${esc(n)}" data-i="${i}" title="Нажми, чтобы удалить оценку">${g}</button>`).join('')}</div><div style="text-align:right"><button class="delete" data-del="${esc(n)}">Удалить предмет</button></div></div>`).join(''):'<div class="empty">Добавь первую оценку ☝️</div>';
+ let old=el('pick').value;el('pick').innerHTML=ns.length?ns.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join(''):'<option value="">Нет предметов</option>';if(ns.includes(old))el('pick').value=old;
+ calc();
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+el('add').onclick=()=>{let n=el('subject').value.trim(),g=Number(el('grade').value);if(!n){el('subject').focus();return}if(!db[n])db[n]=[];db[n].push(g);el('subject').value='';save()};
+el('subject').addEventListener('keydown',e=>{if(e.key==='Enter')el('add').click()});
+el('pick').onchange=calc;el('t4').oninput=calc;el('t5').oninput=calc;
+el('subjects').onclick=e=>{let b=e.target.closest('[data-n]'),d=e.target.closest('[data-del]');if(b){let n=b.dataset.n;db[n].splice(+b.dataset.i,1);if(!db[n].length)delete db[n];save()}if(d&&confirm(`Удалить предмет «${d.dataset.del}» со всеми оценками?`)){delete db[d.dataset.del];save()}};
+render();
+</script></body></html>
